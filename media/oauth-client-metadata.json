@@ -1,0 +1,22 @@
+{
+  "client_id": "https://drive.coffeencode.cc/docs/oauth-client-metadata.json",
+  "client_name": "C&C Notes",
+  "client_uri": "https://drive.coffeencode.cc/docs/",
+  "logo_uri": "https://drive.coffeencode.cc/docs/assets/icon.svg",
+  "tos_uri": "https://drive.coffeencode.cc/docs/terms",
+  "policy_uri": "https://drive.coffeencode.cc/docs/privacy",
+  "redirect_uris": [
+    "https://drive.coffeencode.cc/docs/auth"
+  ],
+  "scope": "atproto blob:image/* space:cc.coffeencode.drive?action=read_self&action=create&action=update&action=delete&collection=cc.coffeencode.drive.doc&manage=create&skey=self",
+  "grant_types": [
+    "authorization_code",
+    "refresh_token"
+  ],
+  "response_types": [
+    "code"
+  ],
+  "application_type": "web",
+  "token_endpoint_auth_method": "none",
+  "dpop_bound_access_tokens": true
+}

@@ -1,0 +1,35 @@
+{
+  "lexicon": 1,
+  "id": "cc.coffeencode.drive.doc",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "A private C&C Notes Markdown document.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": ["title", "content", "createdAt"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 240,
+            "maxGraphemes": 120
+          },
+          "content": {
+            "type": "string",
+            "description": "Markdown source for the document.",
+            "maxLength": 2000000
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+name = "cc-notes"
+main = "src/index.ts"
+compatibility_date = "2026-11-30"
+compatibility_flags = ["nodejs_compat"]
+
+# Production is path-scoped under the Coffee & Code Drive domain. The worker
+# also accepts unprefixed paths so local development can use /, /app, and /auth.
+routes = [
+  { pattern = "drive.coffeencode.cc/docs", zone_name = "coffeencode.cc" },
+  { pattern = "drive.coffeencode.cc/docs/*", zone_name = "coffeencode.cc" }
+]
+
+[assets]
+directory = "public"
+binding = "ASSETS"
+
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true

@@ -1,0 +1,38 @@
+{
+  "name": "cc-notes",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:lexicons": "node scripts/build-lexicons.mjs",
+    "build": "npm run build:client && tsc --noEmit && tsc -p tsconfig.client.json",
+    "build:client": "node scripts/build-client.mjs",
+    "dev": "npm run build:lexicons && npm run build:client && wrangler dev",
+    "deploy": "npm run build:lexicons && npm run build:client && wrangler deploy",
+    "publish:lexicons": "node scripts/publish-lexicons.mjs",
+    "test:editor": "rm -rf .smoke && mkdir .smoke && esbuild scripts/smoke-editor.ts --bundle --platform=node --format=cjs --target=es2022 --outfile=.smoke/editor.cjs --log-level=error && node .smoke/editor.cjs",
+    "test": "npm run build && npm run test:editor"
+  },
+  "dependencies": {
+    "@atproto/lex": "^0.8.0",
+    "@atproto/lex-space": "^0.1.0",
+    "@atproto/oauth-client-browser": "^0.5.10",
+    "@atproto/oauth-types": "^0.8.1",
+    "@milkdown/core": "^7.17.1",
+    "@milkdown/ctx": "^7.17.1",
+    "@milkdown/plugin-listener": "^7.23.1",
+    "@milkdown/preset-commonmark": "^7.17.1",
+    "@milkdown/preset-gfm": "^7.17.1",
+    "@milkdown/prose": "^7.17.1",
+    "@milkdown/transformer": "^7.17.1",
+    "@milkdown/utils": "^7.23.1",
+    "hono": "^4.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261127.1",
+    "esbuild": "^0.28.2",
+    "happy-dom": "^20.14.6",
+    "typescript": "^5.0.0",
+    "wrangler": "^4.168.0"
+  }
+}
